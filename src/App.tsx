@@ -17,18 +17,12 @@ export default function App() {
         <h2 id="products-heading">Produk Kami</h2>
 
         <div className="product-grid">
-          {products.map(({ name, description }) => {
+          {products.map(({ name, description, image }) => {
             const message = `Halo Brans Farm, saya ingin tanya stok dan harga ${name}.`
 
             return (
               <article className="product-card" key={name}>
-                {name === 'Sawi Pakcoy' && (
-  <img
-    className="product-photo"
-    src="/images/sawi-pakcoy.jpg"
-    alt="Sawi pakcoy dengan daun hijau dan batang putih"
-  />
-)}
+                <img className="product-photo" src={image} alt="" width={640} height={480} />
                 <h3>{name}</h3>
                 <p>{description}</p>
                 <a href={`${orderUrl}?text=${encodeURIComponent(message)}`}>
