@@ -1,0 +1,163 @@
+:root {
+  font-family: system-ui, sans-serif;
+  color: #17352b;
+  background: #f7f6ef;
+  line-height: 1.55;
+
+  --farm-green: #075438;
+  --muted: #4f6359;
+  --border: #d9e2d8;
+  --page-width: 70rem;
+  --gutter: clamp(1rem, 4vw, 3rem);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+}
+
+main {
+  max-width: var(--page-width);
+  margin-inline: auto;
+  padding: 0 var(--gutter) 3rem;
+}
+
+.farm-intro {
+  padding-block: clamp(1.75rem, 5vw, 3.5rem) 2rem;
+  border-bottom: 1px solid var(--border);
+}
+
+.farm-intro img {
+  display: block;
+  width: 4.5rem;
+  height: 4.5rem;
+  border-radius: 0.875rem;
+}
+
+.farm-intro h1 {
+  max-width: 23ch;
+  margin: 1rem 0 1.25rem;
+  font-family: Georgia, serif;
+  font-size: clamp(2rem, 5vw, 3.75rem);
+  font-weight: 500;
+  line-height: 1.05;
+  letter-spacing: -0.035em;
+}
+
+a {
+  color: var(--farm-green);
+  text-underline-offset: 0.2em;
+}
+
+a:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 4px;
+}
+
+.farm-intro a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 0.625rem 1rem;
+  border-radius: 0.625rem;
+  background: var(--farm-green);
+  color: white;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.farm-intro a:hover {
+  background: #06442e;
+}
+
+.products {
+  padding-top: 1.75rem;
+}
+
+.products h2,
+.farm-contact h2 {
+  margin: 0 0 0.75rem;
+  font-size: 1.375rem;
+  line-height: 1.25;
+}
+
+.product-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr));
+  gap: 0.75rem;
+}
+
+.product-card {
+  display: flex;
+  flex-direction: column;
+  padding: 1rem;
+  border: 1px solid var(--border);
+  border-radius: 0.75rem;
+  background: white;
+}
+
+.product-card h3 {
+  margin: 0;
+}
+
+.product-card p {
+  margin: 0.5rem 0 0.75rem;
+  color: var(--muted);
+}
+
+.product-card a,
+.farm-contact a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  font-weight: 650;
+}
+
+.product-card a {
+  align-self: flex-start;
+  margin-top: auto;
+}
+
+.supply-links,
+.farm-contact ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.supply-links .product-card {
+  padding: 0.25rem 0.875rem;
+  background: transparent;
+}
+
+.farm-contact {
+  padding: 1.75rem max(var(--gutter), calc((100% - var(--page-width)) / 2 + var(--gutter)));
+  background: var(--farm-green);
+  color: white;
+}
+
+.farm-contact p {
+  margin: 0;
+}
+
+.farm-contact ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 1rem;
+}
+
+.farm-contact a {
+  color: inherit;
+}
+.product-photo {
+  display: block;
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: contain;
+  margin-bottom: 1rem;
+  border-radius: 0.5rem;
+  background: var(--farm-green);
+}
