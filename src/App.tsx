@@ -2,55 +2,90 @@ import { products } from './data/products'
 import { supplies } from './data/supplies'
 import { contact } from './data/contact'
 
-const orderUrl = contact.whatsapp
-
 export default function App() {
   return (
-    <main>
-      <section className="farm-intro">
-        <img src="/logo.jpg" alt="Brans Farm" width={96} height={96} />
-        <h1>Sayuran hidroponik dari Lumajang</h1>
-        <a href={orderUrl}>Pesan via WhatsApp</a>
-      </section>
-
-      <section className="products" aria-labelledby="products-heading">
-        <h2 id="products-heading">Produk Kami</h2>
-
-        <div className="product-grid">
-          {products.map(({ name, description, image }) => {
-            const message = `Halo Brans Farm, saya ingin tanya stok dan harga ${name}.`
-
-            return (
-              <article className="product-card" key={name}>
-                <img className="product-photo" src={image} alt="" width={640} height={480} />
-                <h3>{name}</h3>
-                <p>{description}</p>
-                <a href={`${orderUrl}?text=${encodeURIComponent(message)}`}>
-                  Tanya Stok & Harga
-                </a>
-              </article>
-            )
-          })}
+    <>
+      <header className="site-header">
+        <div className="page-width header-content">
+          <a className="brand" href="#beranda">
+            <img src="/logo.jpg" alt="" width={44} height={44} />
+            Brans Farm
+          </a>
+          <nav aria-label="Navigasi utama">
+            <a href="#produk">Produk</a>
+            <a href="#tentang">Tentang Kebun</a>
+            <a href="#kontak">Kontak</a>
+          </nav>
         </div>
-      </section>
-      <section className="products" aria-labelledby="supplies-heading">
-  <h2 id="supplies-heading">Perlengkapan Hidroponik</h2>
-  <ul className="product-grid supply-links">
-    {supplies.map(({ name, url }) => (
-      <li className="product-card" key={url}>
-        <a href={url}>{name}</a>
-      </li>
-    ))}
-  </ul>
-</section>
-      <footer className="farm-contact">
-  <h2>Kontak Brans Farm</h2>
-  <p>{contact.location}</p>
-  <ul>
-    <li><a href={contact.whatsapp}>WhatsApp</a></li>
-    <li><a href={contact.instagram}>Instagram</a></li>
-  </ul>
-</footer>
-    </main>
+      </header>
+
+      <main id="beranda">
+        <section className="page-width farm-intro" aria-labelledby="intro-heading">
+          <div className="intro-copy">
+            <h1 id="intro-heading">Sayuran hidroponik segar dari <span>Lumajang.</span></h1>
+            <p>Sawi dan selada dari kebun Brans Farm.</p>
+            <div className="intro-actions">
+              <a className="button" href={contact.whatsapp}>Pesan via WhatsApp</a>
+              <a className="text-link" href="#produk">Lihat Produk <span aria-hidden="true">↓</span></a>
+            </div>
+          </div>
+          <img className="intro-photo" src="/images/sawi-pakcoy.jpg" alt="Sawi pakcoy" width={640} height={480} fetchPriority="high" />
+        </section>
+
+        <section className="page-width products" id="produk" aria-labelledby="products-heading">
+          <h2 id="products-heading">Produk Kami</h2>
+          <div className="product-grid">
+            {products.map(({ name, description, image }) => {
+              const message = `Halo Brans Farm, saya ingin tanya stok dan harga ${name}.`
+
+              return (
+                <article className="product-card" key={name}>
+                  <img className="product-photo" src={image} alt="" width={640} height={480} loading="lazy" />
+                  <div className="product-copy">
+                    <h3>{name}</h3>
+                    <p>{description}</p>
+                    <a className="text-link" href={`${contact.whatsapp}?text=${encodeURIComponent(message)}`}>
+                      Tanya Stok &amp; Harga <span aria-hidden="true">↗</span>
+                    </a>
+                  </div>
+                </article>
+              )
+            })}
+          </div>
+        </section>
+
+        <div className="farm-details">
+          <div className="page-width details-grid">
+            <section id="tentang" aria-labelledby="about-heading">
+              <h2 id="about-heading">Tentang Kebun</h2>
+              <p>Brans Farm membudidayakan sawi dan selada secara hidroponik di {contact.location}.</p>
+            </section>
+            <section aria-labelledby="supplies-heading">
+              <h2 id="supplies-heading">Perlengkapan Hidroponik</h2>
+              <ul className="supply-links">
+                {supplies.map(({ name, url }) => (
+                  <li key={url}>
+                    <a className="text-link" href={url}>{name} <span aria-hidden="true">↗</span></a>
+                  </li>
+                ))}
+              </ul>
+            </section>
+          </div>
+        </div>
+      </main>
+
+      <footer className="farm-contact" id="kontak">
+        <div className="page-width footer-content">
+          <div>
+            <h2>Kontak Brans Farm</h2>
+            <p>{contact.location}</p>
+          </div>
+          <ul>
+            <li><a className="text-link" href={contact.whatsapp}>WhatsApp</a></li>
+            <li><a className="text-link" href={contact.instagram}>Instagram</a></li>
+          </ul>
+        </div>
+      </footer>
+    </>
   )
 }

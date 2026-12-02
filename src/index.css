@@ -1,162 +1,199 @@
 :root {
   font-family: system-ui, sans-serif;
-  color: #17352b;
-  background: #f7f6ef;
-  line-height: 1.55;
-
-  --farm-green: #075438;
-  --muted: #4f6359;
-  --border: #d9e2d8;
-  --page-width: 70rem;
+  color: #12382a;
+  background: #faf9f2;
+  line-height: 1.5;
+  --green: #075438;
+  --dark-green: #05422c;
+  --muted: #455d51;
+  --line: #d7e1d8;
   --gutter: clamp(1rem, 4vw, 3rem);
 }
 
-* {
-  box-sizing: border-box;
-}
+* { box-sizing: border-box; }
+body { margin: 0; }
+img { display: block; max-width: 100%; }
+a { color: inherit; }
+a:focus-visible { outline: 2px solid currentColor; outline-offset: 4px; }
+h1, h2, h3, p { margin: 0; }
 
-body {
-  margin: 0;
-}
-
-main {
-  max-width: var(--page-width);
+.page-width {
+  width: min(100% - 2 * var(--gutter), 74rem);
   margin-inline: auto;
-  padding: 0 var(--gutter) 3rem;
 }
 
-.farm-intro {
-  padding-block: clamp(1.75rem, 5vw, 3.5rem) 2rem;
-  border-bottom: 1px solid var(--border);
+.site-header { border-bottom: 1px solid var(--line); }
+
+.header-content,
+.footer-content {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 0.5rem 1.5rem;
+  padding-block: 0.75rem;
 }
 
-.farm-intro img {
-  display: block;
-  width: 4.5rem;
-  height: 4.5rem;
-  border-radius: 0.875rem;
+.brand,
+.site-header nav {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0 1.25rem;
 }
 
-.farm-intro h1 {
-  max-width: 23ch;
-  margin: 1rem 0 1.25rem;
-  font-size: clamp(2rem, 5vw, 3.75rem);
-  font-weight: 800;
-  line-height: 1.05;
-  letter-spacing: -0.035em;
+.brand {
+  gap: 0.625rem;
+  font-size: 1.2rem;
+  font-weight: 850;
+  text-decoration: none;
 }
 
-a {
-  color: var(--farm-green);
-  text-underline-offset: 0.2em;
-}
+.brand img { border-radius: 0.5rem; }
 
-a:focus-visible {
-  outline: 2px solid currentColor;
-  outline-offset: 4px;
-}
-
-.farm-intro a {
+.site-header nav a,
+.text-link {
   display: inline-flex;
   align-items: center;
+  gap: 0.45rem;
   min-height: 44px;
-  padding: 0.625rem 1rem;
-  border-radius: 0.625rem;
-  background: var(--farm-green);
-  color: white;
   font-weight: 700;
   text-decoration: none;
 }
 
-.farm-intro a:hover {
-  background: #06442e;
+.site-header nav a:hover,
+.text-link:hover { text-decoration: underline; text-underline-offset: 0.25em; }
+
+.farm-intro {
+  display: grid;
+  grid-template-columns: 1.05fr 1fr;
+  align-items: center;
+  gap: clamp(1.5rem, 5vw, 4rem);
+  padding-block: clamp(2rem, 6vw, 5rem);
 }
+
+.farm-intro h1 {
+  max-width: 13ch;
+  font-size: clamp(2.65rem, 5.7vw, 5.4rem);
+  font-weight: 850;
+  line-height: 0.99;
+  letter-spacing: -0.065em;
+}
+
+.farm-intro h1 span { color: var(--green); }
+
+.intro-copy p {
+  margin-top: 1rem;
+  color: var(--muted);
+  font-size: clamp(1rem, 2vw, 1.25rem);
+}
+
+.intro-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem 1.25rem;
+  margin-top: 1.5rem;
+}
+
+.button {
+  display: inline-flex;
+  align-items: center;
+  min-height: 48px;
+  padding: 0.625rem 1.125rem;
+  border-radius: 0.5rem;
+  background: var(--green);
+  color: white;
+  font-weight: 750;
+  text-decoration: none;
+}
+
+.button:hover { background: var(--dark-green); }
+.button:focus-visible { outline-color: var(--green); }
+
+.intro-photo,
+.product-photo {
+  width: 100%;
+  height: auto;
+  background: var(--green);
+}
+
+.intro-photo { border-radius: 1.25rem; }
 
 .products {
-  padding-top: 1.75rem;
+  border-top: 1px solid var(--line);
+  padding-block: clamp(2rem, 5vw, 4rem);
 }
 
-.products h2,
-.farm-contact h2 {
-  margin: 0 0 0.75rem;
-  font-size: 1.375rem;
-  line-height: 1.25;
+h2 {
+  font-size: clamp(1.65rem, 3.5vw, 2.75rem);
+  line-height: 1.1;
+  letter-spacing: -0.04em;
 }
 
 .product-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr));
-  gap: 0.75rem;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1rem;
+  margin-top: 1.5rem;
 }
 
 .product-card {
   display: flex;
   flex-direction: column;
-  padding: 1rem;
-  border: 1px solid var(--border);
-  border-radius: 0.75rem;
+  overflow: hidden;
+  border: 1px solid var(--line);
+  border-radius: 0.9rem;
   background: white;
 }
 
-.product-card h3 {
-  margin: 0;
+.product-copy {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  align-items: flex-start;
+  padding: 1rem 1.25rem;
 }
 
-.product-card p {
-  margin: 0.5rem 0 0.75rem;
-  color: var(--muted);
+.product-copy h3 { font-size: 1.25rem; }
+.product-copy p { margin-block: 0.35rem 0.75rem; color: var(--muted); }
+.product-copy a { margin-top: auto; color: var(--green); }
+
+.farm-details {
+  background: #e9f0e5;
+  padding-block: clamp(2rem, 5vw, 4rem);
 }
 
-.product-card a,
-.farm-contact a {
-  display: inline-flex;
-  align-items: center;
-  min-height: 44px;
-  font-weight: 650;
+.details-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 2rem;
 }
 
-.product-card a {
-  align-self: flex-start;
-  margin-top: auto;
-}
+.details-grid p { margin-top: 0.75rem; max-width: 40ch; }
 
 .supply-links,
 .farm-contact ul {
-  margin: 0;
+  margin: 0.5rem 0 0;
   padding: 0;
   list-style: none;
 }
 
-.supply-links .product-card {
-  padding: 0.25rem 0.875rem;
-  background: transparent;
-}
+.supply-links li + li { border-top: 1px solid #c8d7ca; }
 
-.farm-contact {
-  padding: 1.75rem max(var(--gutter), calc((100% - var(--page-width)) / 2 + var(--gutter)));
-  background: var(--farm-green);
-  color: white;
-}
+.farm-contact { background: var(--dark-green); color: white; }
+.footer-content { padding-block: 1.5rem; }
+.farm-contact h2 { font-size: 1.4rem; }
+.farm-contact p { margin-top: 0.35rem; }
+.farm-contact ul { display: flex; gap: 1.25rem; margin: 0; }
 
-.farm-contact p {
-  margin: 0;
-}
+@media (max-width: 44rem) {
+  .farm-intro,
+  .product-grid,
+  .details-grid { grid-template-columns: 1fr; }
 
-.farm-contact ul {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0 1rem;
-}
-
-.farm-contact a {
-  color: inherit;
-}
-.product-photo {
-  display: block;
-  width: 100%;
-  aspect-ratio: 4 / 3;
-  object-fit: contain;
-  margin-bottom: 1rem;
-  border-radius: 0.5rem;
-  background: var(--farm-green);
+  .intro-photo {
+    aspect-ratio: 16 / 10;
+    object-fit: cover;
+  }
 }
