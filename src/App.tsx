@@ -103,6 +103,7 @@ export default function App() {
               </li>
             ))}
           </ul>
+          <small style={{ flexBasis: '100%' }}>© {new Date().getFullYear()} Brans Farm</small>
         </div>
       </footer>
     </>
