@@ -1,5 +1,7 @@
 # Brans Farm
 
+[Visit the live Brans Farm website](https://brans-farm.jasonleonard46.workers.dev/)
+
 Brans Farm’s one-page catalogue for hydroponic vegetables from Lumajang, Jawa Timur. Visitors can browse Sawi Pakcoy, Selada Keriting, and Baby Romaine, ask about stock and prices via WhatsApp, and find hydroponic supplies and social links.
 
 The site uses React, TypeScript, Vite, and Oxlint.
