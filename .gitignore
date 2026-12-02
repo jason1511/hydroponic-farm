@@ -1,28 +1,30 @@
-# Dependencies and build output
+# Dependencies, caches, and generated output
 node_modules/
 dist/
 dist-ssr/
 coverage/
+.vite/
+.vite-temp/
 *.tsbuildinfo
-*.local
 
-# Local environment variables and Cloudflare secrets
+# Local environment files and Cloudflare secrets
 .env
 .env.*
 !.env.example
 .dev.vars
 .dev.vars.*
 !.dev.vars.example
-
-# Cloudflare local state
+*.local
 .wrangler/
 
 # Logs
 *.log
 
-# OS and editor files
-.DS_Store
-Thumbs.db
+# Local editor and operating system files
 .idea/
 .vscode/*
 !.vscode/extensions.json
+*.swp
+.DS_Store
+Thumbs.db
+Desktop.ini
