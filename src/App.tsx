@@ -6,17 +6,20 @@ export default function App() {
   return (
     <>
       <header className="site-header">
-        <div className="page-width header-content">
+        <nav className="page-width header-content" aria-label="Navigasi utama">
+          <div className="nav-links nav-links-start">
+            <a href="#beranda">Beranda</a>
+            <a href="#produk">Produk</a>
+          </div>
           <a className="brand" href="#beranda">
-            <img src="/logo.jpg" alt="" width={44} height={44} />
+            <img src="/logo.jpg" alt="" width={52} height={52} />
             Brans Farm
           </a>
-          <nav aria-label="Navigasi utama">
-            <a href="#produk">Produk</a>
+          <div className="nav-links nav-links-end">
             <a href="#tentang">Tentang Kebun</a>
             <a href="#kontak">Kontak</a>
-          </nav>
-        </div>
+          </div>
+        </nav>
       </header>
 
       <main id="beranda">
