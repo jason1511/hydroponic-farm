@@ -2,6 +2,12 @@ import { products } from './data/products'
 import { supplies } from './data/supplies'
 import { contact } from './data/contact'
 
+const socialLinks = [
+  { label: 'WhatsApp', icon: '/icons/whatsapp.svg', url: contact.whatsapp },
+  { label: 'Instagram', icon: '/icons/instagram.svg', url: contact.instagram },
+  { label: 'TikTok', icon: '/icons/tiktok.svg', url: contact.tiktok },
+]
+
 export default function App() {
   return (
     <>
@@ -28,7 +34,10 @@ export default function App() {
             <h1 id="intro-heading">Sayuran hidroponik segar dari <span>Lumajang.</span></h1>
             <p>Sawi dan selada dari kebun Brans Farm.</p>
             <div className="intro-actions">
-              <a className="button" href={contact.whatsapp}>Pesan via WhatsApp</a>
+              <a className="button" href={contact.whatsapp}>
+                <img className="social-icon" src="/icons/whatsapp.svg" alt="" width={20} height={20} />
+                Pesan via WhatsApp
+              </a>
               <a className="text-link" href="#produk">Lihat Produk <span aria-hidden="true">↓</span></a>
             </div>
           </div>
@@ -48,6 +57,7 @@ export default function App() {
                     <h3>{name}</h3>
                     <p>{description}</p>
                     <a className="text-link" href={`${contact.whatsapp}?text=${encodeURIComponent(message)}`}>
+                      <img className="social-icon" src="/icons/whatsapp.svg" alt="" width={18} height={18} />
                       Tanya Stok &amp; Harga <span aria-hidden="true">↗</span>
                     </a>
                   </div>
@@ -83,9 +93,15 @@ export default function App() {
             <h2>Kontak Brans Farm</h2>
             <p>{contact.location}</p>
           </div>
-          <ul>
-            <li><a className="text-link" href={contact.whatsapp}>WhatsApp</a></li>
-            <li><a className="text-link" href={contact.instagram}>Instagram</a></li>
+          <ul className="social-links">
+            {socialLinks.map(({ label, icon, url }) => (
+              <li key={label}>
+                <a className="social-button" href={url}>
+                  <img className="social-icon" src={icon} alt="" width={20} height={20} />
+                  {label}
+                </a>
+              </li>
+            ))}
           </ul>
         </div>
       </footer>
