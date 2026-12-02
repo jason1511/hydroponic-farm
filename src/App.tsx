@@ -2,6 +2,8 @@ import { products } from './data/products'
 import { supplies } from './data/supplies'
 import { contact } from './data/contact'
 
+const copyrightYear = new Date().getFullYear()
+
 const socialLinks = [
   { label: 'WhatsApp', icon: '/icons/whatsapp.svg', url: contact.whatsapp },
   { label: 'Instagram', icon: '/icons/instagram.svg', url: contact.instagram },
@@ -41,7 +43,6 @@ export default function App() {
               <a className="text-link" href="#produk">Lihat Produk <span aria-hidden="true">↓</span></a>
             </div>
           </div>
-          <img className="intro-photo" src="/images/sawi-pakcoy.jpg" alt="Sawi pakcoy" width={640} height={480} fetchPriority="high" />
         </section>
 
         <section className="page-width products" id="produk" aria-labelledby="products-heading">
@@ -67,12 +68,24 @@ export default function App() {
           </div>
         </section>
 
-        <div className="farm-details">
-          <div className="page-width details-grid">
-            <section id="tentang" aria-labelledby="about-heading">
+        <section className="farm-story" id="tentang" aria-labelledby="about-heading">
+          <div className="page-width farm-story-content">
+            <div>
               <h2 id="about-heading">Tentang Kebun</h2>
               <p>Brans Farm membudidayakan sawi dan selada secara hidroponik di {contact.location}.</p>
-            </section>
+            </div>
+            <img
+              src="/images/kebun-hidroponik.webp"
+              alt="Deretan sayuran yang tumbuh di instalasi hidroponik"
+              width={540}
+              height={720}
+              loading="lazy"
+            />
+          </div>
+        </section>
+
+        <div className="farm-details">
+          <div className="page-width">
             <section aria-labelledby="supplies-heading">
               <h2 id="supplies-heading">Perlengkapan Hidroponik</h2>
               <ul className="supply-links">
@@ -103,7 +116,7 @@ export default function App() {
               </li>
             ))}
           </ul>
-          <small style={{ flexBasis: '100%' }}>© {new Date().getFullYear()} Brans Farm</small>
+          <small style={{ flexBasis: '100%' }}>© {copyrightYear} Brans Farm</small>
         </div>
       </footer>
     </>

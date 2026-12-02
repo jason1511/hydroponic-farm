@@ -77,19 +77,17 @@ h1, h2, h3, p { margin: 0; }
 .text-link:hover { text-decoration: underline; text-underline-offset: 0.25em; }
 
 .farm-intro {
-  display: grid;
-  grid-template-columns: 1.05fr 1fr;
-  align-items: center;
-  gap: clamp(1.5rem, 5vw, 4rem);
-  padding-block: clamp(2rem, 6vw, 5rem);
+  padding-block: clamp(2rem, 4vw, 3.75rem);
+  text-align: center;
 }
 
 .farm-intro h1 {
-  max-width: 13ch;
-  font-size: clamp(2.65rem, 5.7vw, 5.4rem);
+  max-width: 24ch;
+  margin-inline: auto;
+  font-size: clamp(2.35rem, 5.5vw, 4.65rem);
   font-weight: 850;
-  line-height: 0.99;
-  letter-spacing: -0.065em;
+  line-height: 1;
+  letter-spacing: -0.06em;
 }
 
 .farm-intro h1 span { color: var(--green); }
@@ -104,8 +102,9 @@ h1, h2, h3, p { margin: 0; }
   display: flex;
   flex-wrap: wrap;
   align-items: center;
+  justify-content: center;
   gap: 0.5rem 1.25rem;
-  margin-top: 1.5rem;
+  margin-top: 1.25rem;
 }
 
 .button {
@@ -124,18 +123,15 @@ h1, h2, h3, p { margin: 0; }
 .button:hover { background: var(--dark-green); }
 .button:focus-visible { outline-color: var(--green); }
 
-.intro-photo,
 .product-photo {
   width: 100%;
   height: auto;
   background: var(--green);
 }
 
-.intro-photo { border-radius: 1.25rem; }
-
 .products {
   border-top: 1px solid var(--line);
-  padding-block: clamp(2rem, 5vw, 4rem);
+  padding-block: clamp(1.5rem, 4vw, 3.5rem);
 }
 
 h2 {
@@ -172,19 +168,30 @@ h2 {
 .product-copy p { margin-block: 0.35rem 0.75rem; color: var(--muted); }
 .product-copy a { margin-top: auto; color: var(--green); }
 
-.farm-details {
+.farm-story {
+  padding-block: clamp(2rem, 5vw, 4rem);
   background: var(--green);
   color: white;
-  padding-block: clamp(2rem, 5vw, 4rem);
 }
 
-.details-grid {
+.farm-story-content {
   display: grid;
   grid-template-columns: 1fr 1fr;
-  gap: 2rem;
+  align-items: center;
+  gap: clamp(1.25rem, 5vw, 4rem);
 }
 
-.details-grid p { margin-top: 0.75rem; max-width: 40ch; }
+.farm-story p { margin-top: 0.75rem; max-width: 38ch; }
+
+.farm-story img {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  border-radius: 0.9rem;
+}
+
+.farm-details { padding-block: clamp(1.75rem, 4vw, 3rem); }
 
 .supply-links,
 .farm-contact ul {
@@ -193,7 +200,7 @@ h2 {
   list-style: none;
 }
 
-.supply-links li + li { border-top: 1px solid rgb(255 255 255 / 30%); }
+.supply-links li + li { border-top: 1px solid var(--line); }
 
 .farm-contact { background: var(--dark-green); color: white; }
 .footer-content { padding-block: 1.5rem; }
@@ -241,12 +248,6 @@ h2 {
 
   .nav-links { font-size: 0.875rem; }
 
-  .farm-intro,
   .product-grid,
-  .details-grid { grid-template-columns: 1fr; }
-
-  .intro-photo {
-    aspect-ratio: 16 / 10;
-    object-fit: cover;
-  }
+  .farm-story-content { grid-template-columns: 1fr; }
 }
