@@ -1,32 +1,43 @@
-# React + TypeScript + Vite
+# Brans Farm
 
-This template provides a minimal setup to get React working in Vite with HMR and some Oxlint rules.
+Brans Farm’s one-page catalogue for hydroponic vegetables from Lumajang, Jawa Timur. Visitors can browse Sawi Pakcoy, Selada Keriting, and Baby Romaine, ask about stock and prices via WhatsApp, and find hydroponic supplies and social links.
 
-Currently, two official plugins are available:
+The site uses React, TypeScript, Vite, and Oxlint.
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+## Run locally
 
-## React Compiler
+Use Node.js 24 and npm. From the repository root:
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
-
-## Expanding the Oxlint configuration
-
-If you are developing a production application, we recommend enabling type-aware lint rules by installing `tsrs` and editing `.oxlintrc.json`:
-
-```json
-{
-  "$schema": "./node_modules/oxlint/configuration_schema.json",
-  "plugins": ["react", "typescript", "oxc"],
-  "options": {
-    "typeAware": true
-  },
-  "rules": {
-    "react/rules-of-hooks": "error",
-    "react/only-export-components": ["warn", { "allowConstantExport": true }]
-  }
-}
+```sh
+npm ci
+npm run dev
 ```
 
-See the [Oxlint rules documentation](https://oxc.rs/docs/guide/usage/linter/rules) for the full list of rules and categories.
+Open the local URL printed by Vite. Use `npm run lint` to check the code and `npm run build` to create the production site in `dist/`. Run `npm run preview` after building to preview that output locally.
+
+## Update the website
+
+| To change | Edit |
+| --- | --- |
+| Vegetable names, descriptions, or image paths | [`src/data/products.ts`](src/data/products.ts) |
+| Hydroponic supply links | [`src/data/supplies.ts`](src/data/supplies.ts) |
+| Location, WhatsApp number, or social links | [`src/data/contact.ts`](src/data/contact.ts) |
+| Page sections and styles | [`src/App.tsx`](src/App.tsx) and [`src/index.css`](src/index.css) |
+
+Put new product images in `public/images/` and refer to them as `/images/filename.webp` in the product data. After catalogue or contact changes, preview the page at phone width and check the relevant order and contact links.
+
+## Deploy to Cloudflare
+
+[`wrangler.jsonc`](wrangler.jsonc) configures the `brans-farm` Worker to serve the Vite build from `dist/`. Build and deploy from the repository root:
+
+```sh
+npm run build
+npx wrangler login
+npx wrangler deploy
+```
+
+If Cloudflare builds from GitHub, set the production branch to `main`, the build command to `npm run build`, and the deploy command to `npx wrangler deploy`. Changes to the catalogue or contact information go live with a deployment.
+
+## License
+
+The original source code uses the [MIT License](LICENSE). The Brans Farm brand, website copy, and photos are outside that license. Third-party marks and assets follow their respective terms.
