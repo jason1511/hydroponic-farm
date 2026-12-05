@@ -69,7 +69,11 @@ export async function handleAuth(request, env, isLogin) {
   if (request.method !== 'POST') return new Response(null, { status: 405, headers: { ...headers, Allow: 'POST' } })
   if (request.headers.get('Origin') !== new URL(request.url).origin) return new Response(null, { status: 403, headers })
   if (!isLogin) return redirect(`${cookie}=; ${cookieFlags}; Max-Age=0`)
-  if (!env.ADMIN_PASSWORD || env.ADMIN_PASSWORD.length < 20 || !env.ADMIN_LOGIN_LIMIT) {
+  if (!env.ADMIN_PASSWORD || !env.ADMIN_LOGIN_LIMIT) {
+    console.error('Admin login configuration incomplete', {
+      passwordConfigured: Boolean(env.ADMIN_PASSWORD),
+      rateLimiterConfigured: Boolean(env.ADMIN_LOGIN_LIMIT),
+    })
     return loginPage('Login admin belum dikonfigurasi.', 503)
   }
 
