@@ -1,16 +1,31 @@
-import { products } from './data/products'
-import { supplies } from './data/supplies'
-import { contact } from './data/contact'
+import { useEffect, useState } from 'react'
+import { initialCatalogue, type Catalogue } from './data/catalogue'
 
 const copyrightYear = new Date().getFullYear()
 
-const socialLinks = [
-  { label: 'WhatsApp', icon: '/icons/whatsapp.svg', url: contact.whatsapp },
-  { label: 'Instagram', icon: '/icons/instagram.svg', url: contact.instagram },
-  { label: 'TikTok', icon: '/icons/tiktok.svg', url: contact.tiktok },
-]
-
 export default function App() {
+  const [{ products, supplies, contact }, setCatalogue] = useState(initialCatalogue)
+
+  useEffect(() => {
+    const controller = new AbortController()
+    void fetch('/api/catalogue', { signal: controller.signal })
+      .then(async (response) => {
+        if (response.ok && response.headers.get('Content-Type')?.includes('application/json')) {
+          setCatalogue(await response.json() as Catalogue)
+        }
+      })
+      .catch(() => {
+        // The bundled catalogue is available if the API cannot be reached.
+      })
+    return () => controller.abort()
+  }, [])
+
+  const socialLinks = [
+    { label: 'WhatsApp', icon: '/icons/whatsapp.svg', url: contact.whatsapp },
+    { label: 'Instagram', icon: '/icons/instagram.svg', url: contact.instagram },
+    { label: 'TikTok', icon: '/icons/tiktok.svg', url: contact.tiktok },
+  ]
+
   return (
     <>
       <header className="site-header">

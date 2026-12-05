@@ -43,3 +43,27 @@ If Cloudflare builds from GitHub, set the production branch to `main`, the build
 ## License
 
 The original source code uses the [MIT License](LICENSE). The Brans Farm brand, website copy, and photos are outside that license. Third-party marks and assets follow their respective terms.
+
+## Enable the admin dashboard
+
+The live `/admin` uses Cloudflare Access email sign-in. `npm run dev` shows a local UI preview with publishing disabled.
+
+1. Create a Standard R2 bucket named `brans-farm-media` and a D1 database named `brans-farm`.
+2. Add the following top-level properties to `wrangler.jsonc`, using the actual D1 database ID.
+
+   ```jsonc
+   "d1_databases": [
+     { "binding": "DB", "database_name": "brans-farm", "database_id": "<D1 database ID>" }
+   ],
+   "r2_buckets": [
+     { "binding": "MEDIA", "bucket_name": "brans-farm-media" }
+   ]
+   ```
+
+3. In Cloudflare Zero Trust, create **one** self-hosted Access application with path entries for `/admin`, `/admin/*`, and `/api/admin/*` on the Brans Farm hostname. Allow only the owner and approved admins by email. Use email one-time PIN or an existing identity provider. Keep the catalogue at `/` public. Use the application's same audience for both protected routes.
+4. Set `ACCESS_ISSUER` to the Access team URL (for example, `https://your-team.cloudflareaccess.com`, without a trailing slash) and `ACCESS_AUD` to the application audience. Set both through Wrangler or the Worker dashboard.
+5. Run `npx wrangler d1 migrations apply DB --remote`, then build and deploy. Check in a private browsing window that the homepage loads and the admin requests require sign-in.
+
+If your Access account cannot add paths on the `workers.dev` hostname, configure the public Worker on a custom domain and use that hostname for the Access application. The Worker denies admin access until it can validate the Access token.
+
+The editor updates existing products and supply links and the public contact details. The initial catalogue comes from the bundled data. Publishing writes the full catalogue to D1, and replacement product images are served through the Worker from the private R2 bucket. Images can be JPG, PNG or WebP, up to 2 MB each.
