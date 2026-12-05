@@ -25,16 +25,10 @@
 	],
 	"d1_databases": [
 		{
-			"binding": "brans_farm",
+			"binding": "DB",
 			"database_name": "brans-farm",
 			"database_id": "b2e807fd-3932-41b7-a4be-432b242f654f",
 			"remote": true
 		}
-	],
-	"r2_buckets": [
-  {
-    "binding": "MEDIA",
-    "bucket_name": "brans-farm-media"
-  }
-]
+	]
 }
