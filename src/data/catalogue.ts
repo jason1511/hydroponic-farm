@@ -2,5 +2,11 @@ import { contact } from './contact'
 import { products } from './products'
 import { supplies } from './supplies'
 
-export const initialCatalogue = { contact, products, supplies }
-export type Catalogue = typeof initialCatalogue
+export type Catalogue = {
+  contact: typeof contact
+  products: typeof products
+  supplies: typeof supplies
+  contactLinks?: { name: string; url: string }[]
+}
+
+export const initialCatalogue: Catalogue = { contact, products, supplies }

@@ -77,3 +77,5 @@ For photo replacement, create a private Standard R2 bucket named `brans-farm-med
 ```
 
 The editor accepts JPG, PNG, and WebP images up to 2 MB each. Catalogue text and link edits can be published once D1 is connected.
+
+In the admin editor, add or remove products, supply links, and additional contact links before publishing. Clear an address or built-in social link to hide it from the public page. An empty catalogue or supply list hides its section.

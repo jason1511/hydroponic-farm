@@ -73,3 +73,18 @@
 .admin-save:disabled { opacity: 0.55; cursor: default; }
 
 .admin-logout { padding: 0; border: 0; background: transparent; color: inherit; font: inherit; font-weight: 700; cursor: pointer; }
+
+.admin-add,
+.admin-remove {
+  justify-self: start;
+  min-height: 44px;
+  padding: 0.5rem 0.75rem;
+  border: 1px solid currentColor;
+  border-radius: 0.5rem;
+  background: white;
+  color: var(--green);
+  font: inherit;
+  cursor: pointer;
+}
+
+.admin-remove { margin-top: 0.875rem; color: #8b302a; }

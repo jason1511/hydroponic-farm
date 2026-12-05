@@ -28,16 +28,22 @@ function validLink(value, host) {
   }
 }
 
+function validLinks(links) {
+  return Array.isArray(links) && links.every((link) => validText(link?.name, 100) && validLink(link.url))
+}
+
 function validate(catalogue, previous) {
-  const { products, supplies, contact } = catalogue ?? {}
-  return Array.isArray(products) && products.length === previous.products.length
-    && products.every((p, i) => validText(p?.name, 100) && validText(p.description, 500)
-      && p.image === previous.products[i].image)
-    && Array.isArray(supplies) && supplies.length === previous.supplies.length
-    && supplies.every((s) => validText(s?.name, 100) && validLink(s.url))
-    && validText(contact?.location, 300)
-    && validLink(contact.whatsapp, 'wa.me') && validLink(contact.instagram, 'www.instagram.com')
-    && validLink(contact.tiktok, 'tiktok.com')
+  const { products, supplies, contact, contactLinks } = catalogue ?? {}
+  const existingPhotos = new Set(previous.products.map(({ image }) => image))
+  return Array.isArray(products)
+    && products.every((p) => validText(p?.name, 100) && validText(p.description, 500)
+      && (p.image === '' || existingPhotos.has(p.image)))
+    && validLinks(supplies)
+    && (contactLinks === undefined || validLinks(contactLinks))
+    && (contact?.location === '' || validText(contact?.location, 300))
+    && (contact.whatsapp === '' || validLink(contact.whatsapp, 'wa.me'))
+    && (contact.instagram === '' || validLink(contact.instagram, 'www.instagram.com'))
+    && (contact.tiktok === '' || validLink(contact.tiktok, 'tiktok.com'))
 }
 
 async function photoType(file) {
@@ -54,7 +60,7 @@ async function save(request, env) {
   if (!env.DB) return json({ error: 'Penyimpanan belum dikonfigurasi.' }, 503)
   if (request.headers.get('Origin') !== new URL(request.url).origin) return json({ error: 'Permintaan ditolak.' }, 403)
   const length = Number(request.headers.get('Content-Length'))
-  if (!length || length > initialCatalogue.products.length * maxPhotoSize + 65536) {
+  if (!length || length > 16 * 1024 * 1024) {
     return json({ error: 'Ukuran unggahan terlalu besar.' }, 413)
   }
 
@@ -62,7 +68,11 @@ async function save(request, env) {
   let catalogue
   try {
     form = await request.formData()
-    catalogue = JSON.parse(form.get('catalogue'))
+    const content = form.get('catalogue')
+    if (typeof content !== 'string' || new TextEncoder().encode(content).length > 512 * 1024) {
+      return json({ error: 'Data katalog terlalu besar.' }, 413)
+    }
+    catalogue = JSON.parse(content)
   } catch {
     return json({ error: 'Data tidak valid.' }, 400)
   }
