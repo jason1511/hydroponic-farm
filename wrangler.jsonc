@@ -6,7 +6,9 @@
   "assets": {
     "directory": "./dist",
     "binding": "ASSETS",
-    "run_worker_first": ["/admin", "/admin/", "/api/*", "/media/*"]
-  }
-  // Set ACCESS_ISSUER and ACCESS_AUD and bind DB and MEDIA before enabling admin.
+    "run_worker_first": ["/admin", "/admin/*", "/api/*", "/media/*"]
+  },
+  "ratelimits": [
+    { "name": "ADMIN_LOGIN_LIMIT", "namespace_id": "621705", "simple": { "limit": 5, "period": 60 } }
+  ]
 }

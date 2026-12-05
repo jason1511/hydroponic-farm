@@ -13,7 +13,7 @@ const contactKeys = Object.keys(contactLabels) as (keyof Catalogue['contact'])[]
 const sections = ['Produk', 'Perlengkapan', 'Kontak'] as const
 const endpoint = '/api/admin/catalogue'
 
-type Snapshot = { catalogue: Catalogue; revision: number }
+type Snapshot = { catalogue: Catalogue; revision: number; canPublish: boolean; canUpload: boolean }
 
 async function loadSnapshot(response: Response): Promise<Snapshot> {
   if (response.redirected || !response.headers.get('Content-Type')?.includes('application/json')) {
@@ -27,7 +27,7 @@ async function loadSnapshot(response: Response): Promise<Snapshot> {
 export default function Admin() {
   const [section, setSection] = useState<(typeof sections)[number]>('Produk')
   const [snapshot, setSnapshot] = useState<Snapshot | null>(
-    import.meta.env.DEV ? { catalogue: initialCatalogue, revision: 0 } : null,
+    import.meta.env.DEV ? { catalogue: initialCatalogue, revision: 0, canPublish: false, canUpload: false } : null,
   )
   const [status, setStatus] = useState('')
   const [saving, setSaving] = useState(false)
@@ -46,7 +46,7 @@ export default function Admin() {
 
   async function save(event: FormEvent<HTMLFormElement>) {
     event.preventDefault()
-    if (!snapshot || saving || import.meta.env.DEV) return
+    if (!snapshot?.canPublish || saving) return
     const fields = new FormData(event.currentTarget)
     const form = new FormData()
     const catalogue = {
@@ -89,7 +89,7 @@ export default function Admin() {
         </div>
         <div className="admin-actions">
           <a className="text-link" href="/">Lihat situs</a>
-          {!import.meta.env.DEV && <a className="text-link" href="/cdn-cgi/access/logout">Keluar</a>}
+          {!import.meta.env.DEV && <form method="post" action="/admin/logout"><button type="submit" className="text-link admin-logout">Keluar</button></form>}
         </div>
       </header>
 
@@ -103,6 +103,7 @@ export default function Admin() {
             ))}
           </nav>
 
+          {!import.meta.env.DEV && !snapshot.canPublish && <p>Mode pratinjau. Hubungkan D1 untuk menyimpan perubahan.</p>}
           <form key={snapshot.revision} onSubmit={save} noValidate>
             <fieldset className="admin-fields" disabled={saving}>
               <section className="admin-section" hidden={section !== 'Produk'} aria-label="Produk">
@@ -113,7 +114,7 @@ export default function Admin() {
                     <label>Nama produk <input name={`product-name-${index}`} maxLength={100} defaultValue={product.name} /></label>
                     <label>Deskripsi <textarea name={`product-description-${index}`} rows={3} maxLength={500} defaultValue={product.description} /></label>
                     <label>Ganti foto (JPG, PNG, atau WebP hingga 2 MB)
-                      <input type="file" name={`photo-${index}`} accept="image/jpeg,image/png,image/webp" />
+                      <input disabled={!snapshot.canPublish || !snapshot.canUpload} type="file" name={`photo-${index}`} accept="image/jpeg,image/png,image/webp" />
                     </label>
                   </fieldset>
                 ))}
@@ -141,7 +142,7 @@ export default function Admin() {
                 </fieldset>
               </section>
             </fieldset>
-            <button className="button admin-save" disabled={saving || import.meta.env.DEV} type="submit">
+            <button className="button admin-save" disabled={saving || !snapshot.canPublish} type="submit">
               {saving ? 'Menyimpan…' : 'Simpan dan Publikasikan'}
             </button>
           </form>

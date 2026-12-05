@@ -1,32 +1,11 @@
-import { createRemoteJWKSet, jwtVerify } from 'jose'
+import { handleAuth, isAdmin, loginPage } from './auth.js'
 import { initialCatalogue } from '../src/data/catalogue'
 
 const maxPhotoSize = 2 * 1024 * 1024
 const privateHeaders = { 'Cache-Control': 'no-store' }
-let keySource
 
 function json(body, status = 200) {
   return Response.json(body, { status, headers: privateHeaders })
-}
-
-async function isAdmin(request, env) {
-  const token = request.headers.get('Cf-Access-Jwt-Assertion')
-  const issuer = env.ACCESS_ISSUER
-  if (!token || !issuer || !env.ACCESS_AUD) return false
-
-  try {
-    if (keySource?.issuer !== issuer) {
-      keySource = { issuer, keys: createRemoteJWKSet(new URL('/cdn-cgi/access/certs', issuer)) }
-    }
-    const { payload } = await jwtVerify(token, keySource.keys, {
-      issuer,
-      audience: env.ACCESS_AUD,
-      algorithms: ['RS256'],
-    })
-    return typeof payload.email === 'string' && payload.email.length > 0
-  } catch {
-    return false
-  }
 }
 
 async function readCatalogue(env) {
@@ -72,7 +51,7 @@ async function photoType(file) {
 }
 
 async function save(request, env) {
-  if (!env.MEDIA || !env.DB) return json({ error: 'Penyimpanan belum dikonfigurasi.' }, 503)
+  if (!env.DB) return json({ error: 'Penyimpanan belum dikonfigurasi.' }, 503)
   if (request.headers.get('Origin') !== new URL(request.url).origin) return json({ error: 'Permintaan ditolak.' }, 403)
   const length = Number(request.headers.get('Content-Length'))
   if (!length || length > initialCatalogue.products.length * maxPhotoSize + 65536) {
@@ -98,6 +77,7 @@ async function save(request, env) {
   for (const [index, product] of catalogue.products.entries()) {
     const file = form.get(`photo-${index}`)
     if (file === null) continue
+    if (!env.MEDIA) return json({ error: 'Penyimpanan foto belum dikonfigurasi.' }, 503)
     const type = await photoType(file)
     if (!type) return json({ error: 'Gunakan gambar JPG, PNG, atau WebP hingga 2 MB.' }, 400)
     const [extension, contentType] = type
@@ -128,7 +108,7 @@ async function save(request, env) {
     await Promise.allSettled(uploaded.map((key) => env.MEDIA.delete(key)))
     return json({ error: 'Data sudah berubah. Muat ulang halaman sebelum menyimpan.' }, 409)
   }
-  return json({ catalogue, revision: current.revision + 1 })
+  return json({ catalogue, revision: current.revision + 1, canPublish: true, canUpload: Boolean(env.MEDIA) })
 }
 
 export default {
@@ -140,14 +120,22 @@ export default {
     if (pathname === '/api/catalogue' && method === 'GET') {
       return json(env.DB ? (await readCatalogue(env)).catalogue : initialCatalogue)
     }
+    if (pathname === '/admin/login' || pathname === '/admin/logout') {
+      return handleAuth(request, env, pathname === '/admin/login')
+    }
     if (pathname === '/admin' || pathname === '/admin/' || pathname === '/api/admin/catalogue') {
-      if (!(await isAdmin(request, env))) return new Response('Akses admin diperlukan.', { status: 403, headers: privateHeaders })
+      const authenticated = await isAdmin(request, env)
       if (pathname === '/api/admin/catalogue') {
+        if (!authenticated) return json({ error: 'Sesi berakhir. Masuk kembali.' }, 401)
         if (method === 'PUT') return save(request, env)
-        if (method === 'GET' && env.DB) return json(await readCatalogue(env))
-        return json({ error: 'Penyimpanan belum tersedia.' }, method === 'GET' ? 503 : 405)
+        if (method === 'GET') {
+          const snapshot = env.DB ? await readCatalogue(env) : { catalogue: initialCatalogue, revision: 0 }
+          return json({ ...snapshot, canPublish: Boolean(env.DB), canUpload: Boolean(env.MEDIA) })
+        }
+        return json({ error: 'Metode tidak didukung.' }, 405)
       }
       if (method !== 'GET' && method !== 'HEAD') return new Response(null, { status: 405 })
+      if (!authenticated) return loginPage()
       const response = await env.ASSETS.fetch(new Request(new URL('/', url), request))
       const headers = new Headers(response.headers)
       headers.set('Cache-Control', 'no-store')
