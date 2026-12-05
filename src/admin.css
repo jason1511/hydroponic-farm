@@ -1,0 +1,67 @@
+.admin {
+  padding-block: clamp(1.5rem, 5vw, 3.5rem);
+  max-width: 62rem;
+}
+
+.admin-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+}
+
+.admin-header h1 {
+  font-size: clamp(1.65rem, 4vw, 2.75rem);
+  line-height: 1.1;
+}
+
+.admin-header p { margin-top: 0.75rem; color: var(--muted); }
+
+.admin-nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-block: 1.5rem;
+}
+
+.admin-nav button {
+  min-height: 44px;
+  padding: 0.5rem 0.875rem;
+  border: 1px solid var(--green);
+  border-radius: 0.5rem;
+  background: white;
+  color: var(--green);
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.admin-nav button[aria-pressed="true"] { background: var(--green); color: white; }
+
+.admin-section:not([hidden]) { display: grid; gap: 1rem; }
+
+.admin fieldset {
+  min-width: 0;
+  margin: 0;
+  padding: 1rem;
+  border: 1px solid var(--line);
+  border-radius: 0.75rem;
+}
+
+.admin legend { padding-inline: 0.35rem; font-weight: 800; }
+.admin label { display: grid; gap: 0.25rem; font-weight: 650; }
+.admin label + label { margin-top: 0.875rem; }
+
+.admin input,
+.admin textarea {
+  width: 100%;
+  min-height: 44px;
+  padding: 0.625rem;
+  border: 1px solid var(--muted);
+  border-radius: 0.4rem;
+  color: inherit;
+  background: white;
+  font: inherit;
+  font-weight: 400;
+}
