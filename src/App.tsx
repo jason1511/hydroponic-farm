@@ -47,10 +47,10 @@ export default function App() {
       </header>
 
       <main id="beranda">
-        <section className="page-width farm-intro" aria-labelledby="intro-heading">
-          <div className="intro-copy">
-            <h1 id="intro-heading">Sayuran hidroponik segar dari <span>Lumajang.</span></h1>
-            <p>Sawi dan selada dari kebun Brans Farm.</p>
+        <section className="farm-intro" aria-labelledby="intro-heading">
+          <div className="page-width intro-copy">
+            <h1 id="intro-heading">Sayuran hidroponik <span>dari Lumajang.</span></h1>
+            <p>Panen segar dari kebun Brans Farm.</p>
             <div className="intro-actions">
               {contact.whatsapp && <a className="button" href={contact.whatsapp}>
                 <img className="social-icon" src="/icons/whatsapp.svg" alt="" width={20} height={20} />
@@ -68,7 +68,7 @@ export default function App() {
               const message = `Halo Brans Farm, saya ingin tanya stok dan harga ${name}.`
 
               return (
-                <article className="product-card" key={index}>
+                <article className={image ? "product-card product-card-with-photo" : "product-card"} key={index}>
                   {image && <img className="product-photo" src={image} alt="" width={640} height={480} loading="lazy" />}
                   <div className="product-copy">
                     <h3>{name}</h3>
